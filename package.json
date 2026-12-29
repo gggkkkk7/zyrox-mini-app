@@ -1,13 +1,15 @@
-
 {
   "name": "zyrox-server",
   "version": "1.0.0",
-  "description": "ZYROX CLUB Telegram Gifts API",
+  "description": "ZYROX CLUB Telegram Gifts API and isolated Stars test payments",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
   }
 }
