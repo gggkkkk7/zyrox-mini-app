@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZYROX CLUB</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090910;color:white;
+ font-family:Arial,sans-serif;padding:20px 16px 100px;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{
+ font-size:30px;font-weight:900;letter-spacing:3px;
+ background:linear-gradient(90deg,#fff,#a66cff);
+ color:transparent;background-clip:text;
+}
+.balance{
+ background:#191727;border:1px solid #49346c;
+ padding:12px 16px;border-radius:18px;color:#e4caff;
+}
+.hero{
+ margin-top:25px;padding:24px 18px;border-radius:25px;
+ background:linear-gradient(135deg,#30165c,#111323 65%,#241044);
+ border:1px solid #6941a5;
+ box-shadow:0 0 35px #7736bd30;
+}
+.hero small{color:#c8a9ff;letter-spacing:2px}
+.hero h1{font-size:30px;margin:12px 0}
+.hero p{color:#b9b3c9;line-height:1.5}
+.section{margin-top:30px}
+.section h2{font-size:21px}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:13px;
+}
+.card{
+ min-height:145px;padding:17px;border-radius:20px;
+ background:linear-gradient(145deg,#211b36,#121421);
+ border:1px solid #42305d;
+}
+.card .emoji{font-size:37px}
+.card h3{margin:12px 0 5px;font-size:16px}
+.card p{color:#a9a2bb;font-size:12px}
+button{
+ border:0;border-radius:15px;padding:14px;
+ background:linear-gradient(100deg,#7544db,#a34cdb);
+ color:white;font-weight:bold;font-size:15px;
+}
+.wide{width:100%;margin-top:17px}
+.panel{
+ background:#151421;border:1px solid #332744;
+ border-radius:20px;padding:18px;
+}
+nav{
+ position:fixed;bottom:12px;left:12px;right:12px;
+ display:flex;justify-content:space-around;
+ background:#191725f5;border:1px solid #51406b;
+ border-radius:22px;padding:15px 5px;
+ backdrop-filter:blur(15px);
+}
+nav button{
+ background:transparent;padding:5px;color:#aaa;
+ font-size:12px;
+}
+nav button.active{color:#c49aff}
+.muted{color:#a9a3b8;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ZYROX</div>
+ <div class="balance">⭐ 0 Stars</div>
+</header>
+
+<section class="hero">
+ <small>WELCOME TO ZYROX CLUB</small>
+ <h1>Твій світ подарунків 🎁</h1>
+ <p>Відкривай кейси, досліджуй подарунки та збирай свою колекцію.</p>
+ <button onclick="showPage('cases')">ДО КЕЙСІВ →</button>
+</section>
+
+<section class="section">
+ <h2>🔥 Популярні ігри</h2>
+ <div class="grid">
+  <div class="card" onclick="showPage('roulette')">
+   <div class="emoji">🎡</div>
+   <h3>Рулетка</h3>
+   <p>Рулетка подарунків</p>
+  </div>
+  <div class="card" onclick="showPage('cases')">
+   <div class="emoji">🎁</div>
+   <h3>Кейси</h3>
+   <p>Відкривай подарунки</p>
+  </div>
+  <div class="card" onclick="showPage('gifts')">
+   <div class="emoji">💎</div>
+   <h3>Каталог</h3>
+   <p>Telegram Gifts</p>
+  </div>
+  <div class="card" onclick="showPage('profile')">
+   <div class="emoji">👑</div>
+   <h3>Профіль</h3>
+   <p>Твоя колекція</p>
+  </div>
+ </div>
+</section>
+
+<section class="section panel" id="content">
+ <h2>🎁 Telegram Gifts</h2>
+ <p class="muted">
+ Тут відображатимуться справжні подарунки Telegram.
+ Каталог буде підключено через сервер до Telegram Bot API.
+ </p>
+ <button class="wide" onclick="showPage('gifts')">
+ ВІДКРИТИ КАТАЛОГ
+ </button>
+</section>
+
+<nav>
+ <button class="active" onclick="showPage('home')">⌂<br>Головна</button>
+ <button onclick="showPage('cases')">🎁<br>Кейси</button>
+ <button onclick="showPage('gifts')">💎<br>Подарунки</button>
+ <button onclick="showPage('profile')">👤<br>Профіль</button>
+</nav>
+
+<script>
+const pages={
+home:['ZYROX CLUB','Ласкаво просимо до нашої платформи!'],
+cases:['🎁 Кейси','Тут будуть кейси зі справжніми Telegram Gifts.'],
+roulette:['🎡 Рулетка','Тут буде рулетка з реальними подарунками.'],
+gifts:['💎 Каталог подарунків','Підключаємо реальний каталог Telegram Gifts.'],
+profile:['👤 Профіль','Твій баланс, колекція та історія виграшів.']
+};
+
+function showPage(page){
+ const p=pages[page];
+ if(!p)return;
+ document.getElementById('content').innerHTML=
+ `<h2>${p[0]}</h2><p class="muted">${p[1]}</p>`;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+}
+</script>
+</body>
+</html>
