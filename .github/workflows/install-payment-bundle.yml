@@ -1,0 +1,48 @@
+name: Install ZYROX Stars payment bundle
+on:
+  push:
+    branches:
+      - integrate-stars-payment-bundle
+    paths:
+      - zyrox-payment-bundle.zip
+permissions:
+  contents: write
+jobs:
+  verify-and-install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integrate-stars-payment-bundle
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Unpack bundle and run tests
+        run: |
+          test -f zyrox-payment-bundle.zip
+          unzip -o zyrox-payment-bundle.zip -d .
+          rm zyrox-payment-bundle.zip
+          npm ci
+          npm test
+          node --check server.js
+          node --check gift-payments.js
+          node --check game-offers.js
+          node --check telegram-init-data.js
+          node --check test/payments.test.js
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(m => m[1]);
+          if (!scripts.length) throw new Error('No inline app script found');
+          fs.writeFileSync('/tmp/zyrox-index.js', scripts.join('\\n'));
+          NODE
+          node --check /tmp/zyrox-index.js
+      - name: Commit installed files to integration branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Integrate and verify ZYROX Stars payment bundle"
+          git push origin HEAD:integrate-stars-payment-bundle
