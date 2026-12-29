@@ -82,7 +82,8 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === "/api/gifts") {
     try {
       const gifts = await getAvailableGifts();
-      const base = PUBLIC_BASE_URL || `${url.protocol === "https:" ? "https" : "http"}://${req.headers.host}`;
+      const forwardedProto = req.headers["x-forwarded-proto"] || "https";
+      const base = PUBLIC_BASE_URL || `${forwardedProto}://${req.headers.host}`;
 
       return sendJson(res, 200, {
         gifts: gifts.map((gift) => ({
