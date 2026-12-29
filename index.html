@@ -2,94 +2,112 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090910">
 <title>ZYROX CLUB</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}:root{color-scheme:dark}
-body{margin:0;background:#090910;color:#fff;font-family:Arial,sans-serif;padding:18px 15px 100px}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:29px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#fff,#a66cff);color:transparent;background-clip:text}
-.tag{font-size:10px;letter-spacing:1.5px;color:#bda0ed;border:1px solid #49346c;border-radius:20px;padding:8px 10px}
-.hero{margin-top:22px;padding:23px 18px;border-radius:24px;background:linear-gradient(135deg,#30165c,#111323 65%,#241044);border:1px solid #6941a5;box-shadow:0 0 35px #7736bd30}
-.hero small{color:#c8a9ff;letter-spacing:2px}.hero h1{font-size:29px;margin:12px 0}.hero p,.muted{color:#b9b3c9;line-height:1.5;font-size:13px}
-.section{margin-top:27px}.section h2{font-size:20px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{min-height:145px;padding:16px;border-radius:19px;background:linear-gradient(145deg,#211b36,#121421);border:1px solid #42305d;cursor:pointer}
-.card:active{transform:scale(.98)}.emoji{font-size:35px}.card h3{margin:11px 0 5px;font-size:16px}.card p{color:#aaa2bd;font-size:12px;margin:0;line-height:1.4}
-.panel{margin-top:22px;background:#151421;border:1px solid #332744;border-radius:20px;padding:18px;min-height:170px}
-button{border:0;border-radius:14px;padding:14px;background:linear-gradient(100deg,#7544db,#a34cdb);color:white;font-weight:bold;font-size:14px;cursor:pointer}
-button:disabled{opacity:.42;cursor:not-allowed}.wide{width:100%;margin-top:14px}
-nav{position:fixed;bottom:11px;left:11px;right:11px;display:flex;justify-content:space-around;background:#191725f5;border:1px solid #51406b;border-radius:21px;padding:12px 4px;backdrop-filter:blur(15px);z-index:5}
-nav button{background:transparent;padding:5px 8px;color:#aaa;font-size:11px;line-height:1.5}nav button.active{color:#d2b4ff}
-.option-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
-.price{background:#211b36;border:1px solid #49346c;border-radius:15px;padding:15px;color:#fff;font-weight:bold}
-.price.selected{border:2px solid #b78aff;background:#392052;color:#f0dcff}
-.notice{background:#211b36;border:1px solid #61428a;border-radius:14px;padding:13px;margin-top:15px;color:#cfc1e4;font-size:12px;line-height:1.5}
-.gift{background:#211b36;border:1px solid #49346c;border-radius:17px;padding:14px;margin-top:11px;min-width:0}
-.gift img{width:72px;height:72px;object-fit:contain}
-.pool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.pool .gift{margin:0}.pool .gift img{display:block;margin:0 auto 8px}.pool .gift h3{font-size:14px;overflow-wrap:anywhere}
-.profile-name{font-size:19px;color:#d0adff;font-weight:bold}
+:root{color-scheme:dark;--bg:#090910;--panel:#151321;--panel2:#201a30;--line:#3a2a55;--purple:#9857f5;--pink:#bd63ed;--muted:#a9a2b9}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 14px calc(76px + env(safe-area-inset-bottom))}
+header{height:42px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:950;letter-spacing:3px;background:linear-gradient(90deg,#fff,#b17aff);color:transparent;background-clip:text}
+.tag{font-size:10px;color:#c9a9ff;border:1px solid #523878;padding:6px 9px;border-radius:20px;letter-spacing:1px}
+main{height:calc(100% - 42px);overflow:hidden}
+.page{height:100%;display:none;overflow-y:auto;padding:8px 0 12px;scrollbar-width:none}
+.page::-webkit-scrollbar{display:none}.page.active{display:block}
+h1{font-size:21px;margin:8px 0 4px}h2{font-size:16px;margin:0 0 10px}
+.sub{font-size:12px;color:var(--muted);line-height:1.4;margin:0 0 13px}
+.game-tabs{display:flex;gap:8px;margin:8px 0 14px}
+.game-tab,.stake{border:1px solid var(--line);background:#171423;color:#bdb4ce;border-radius:12px;padding:9px 13px;font-size:12px;font-weight:800}
+.game-tab.active,.stake.active{background:linear-gradient(120deg,#58318d,#35204d);border-color:#b27aff;color:#fff;box-shadow:0 0 15px #8f4bd52b}
+.stakes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0 13px}
+.stake{padding:10px 3px;font-size:13px}
+.wheel-card{background:radial-gradient(ellipse at 50% 0%,#39215a,#171423 65%);border:1px solid #523775;border-radius:20px;padding:13px 12px 12px;box-shadow:0 8px 30px #0005}
+.wheel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pill{font-size:10px;color:#d7c2f4;background:#30213f;border:1px solid #5b3b7a;padding:5px 8px;border-radius:20px}
+.reel{height:116px;display:flex;align-items:center;justify-content:center;gap:9px;overflow:hidden;position:relative;border-radius:14px;background:#0d0c15;border:1px solid #3c2b54}
+.reel:before,.reel:after{content:"";position:absolute;top:0;bottom:0;width:34px;z-index:1;pointer-events:none}
+.reel:before{left:0;background:linear-gradient(90deg,#0d0c15,transparent)}.reel:after{right:0;background:linear-gradient(270deg,#0d0c15,transparent)}
+.reel-item{width:82px;height:88px;flex:0 0 82px;border:1px solid #38294b;background:#211a30;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.reel-item img{width:53px;height:53px;object-fit:contain}.reel-item span{font-size:10px;color:#cfc4df;max-width:75px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reel-item.focus{border:1px solid #bd8cff;box-shadow:0 0 18px #9d5be966}
+.pointer{height:4px;width:42px;background:#c58cff;border-radius:8px;margin:8px auto 0;box-shadow:0 0 12px #a95aff}
+.primary{width:100%;border:0;border-radius:13px;padding:14px 12px;margin-top:12px;color:white;font-size:14px;font-weight:900;background:linear-gradient(100deg,#7544db,#a34cdb)}
+.primary:disabled{opacity:.45}
+.demo-row{display:flex;align-items:center;justify-content:space-between;margin-top:11px;padding:9px 2px;font-size:12px;color:#d4cadd}
+.switch{width:43px;height:24px;border:0;border-radius:20px;background:#45404f;padding:3px;display:flex;align-items:center}
+.switch i{width:18px;height:18px;border-radius:50%;background:#fff;display:block;transition:transform .15s}
+.switch.on{background:#7d43ce}.switch.on i{transform:translateX(19px)}
+.info{font-size:10px;line-height:1.4;color:#9e96ad;margin-top:8px}
+.prizes{margin-top:14px}.prize-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.prize-strip::-webkit-scrollbar{display:none}
+.prize{flex:0 0 88px;min-height:91px;background:#171423;border:1px solid #342747;border-radius:13px;padding:8px;text-align:center}
+.prize img{width:42px;height:42px;object-fit:contain;display:block;margin:0 auto 5px}.prize b{display:block;font-size:11px}.prize small{font-size:9px;color:#b6a9c8}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gift{background:#191625;border:1px solid #38294e;border-radius:14px;padding:10px;min-width:0}
+.gift img{width:62px;height:62px;object-fit:contain;display:block;margin:0 auto 6px}
+.gift b{font-size:12px;display:block;overflow-wrap:anywhere}.gift small{font-size:10px;color:var(--muted)}
+nav{position:fixed;z-index:5;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;height:57px;border:1px solid #49345f;border-radius:18px;background:#171522f5;backdrop-filter:blur(16px);display:flex;justify-content:space-around;align-items:center}
+nav button{background:none;border:0;color:#91899f;font-size:10px;line-height:1.45;padding:5px 12px}
+nav button.active{color:#d7b8ff}nav strong{font-size:17px;display:block}
+.empty{font-size:12px;color:var(--muted);padding:12px 0}
+@media(max-height:700px){.reel{height:94px}.reel-item{height:72px}.reel-item img{width:43px;height:43px}.wheel-card{padding:10px}.prize{min-height:80px}}
 </style>
 </head>
 <body>
 <header><div class="logo">ZYROX</div><div class="tag">GIFT CLUB ✦</div></header>
-<main id="app">
-<section class="hero"><small>WELCOME TO ZYROX CLUB</small><h1>Твій світ подарунків 🎁</h1><p>Обирай розділ, переглядай Telegram Gifts та відкривай для себе ZYROX.</p><button onclick="showPage('roulette')">ОБРАТИ ГРУ →</button></section>
-<section class="section"><h2>🔥 Розділи клубу</h2><div class="grid">
-<div class="card" onclick="showPage('roulette')"><div class="emoji">🎰</div><h3>Рулетка</h3><p>Обери формат обертання</p></div>
-<div class="card" onclick="showPage('cases')"><div class="emoji">🎁</div><h3>Кейси</h3><p>Розділ кейсів</p></div>
-<div class="card" onclick="showPage('gifts')"><div class="emoji">💎</div><h3>Каталог</h3><p>Доступні Telegram Gifts</p></div>
-<div class="card" onclick="showPage('profile')"><div class="emoji">👤</div><h3>Профіль</h3><p>Інформація акаунта</p></div>
-</div></section>
-<section class="panel" id="content"><h2>✨ Ласкаво просимо</h2><p class="muted">Обери розділ вище, щоб почати.</p></section>
+<main>
+<section class="page active" id="roulette">
+  <h1>🎰 Рулетка подарков</h1>
+  <p class="sub">Обери гру, ставку та дивись, які подарунки є в пулі.</p>
+  <div class="game-tabs"><button class="game-tab active" id="rouletteTab">🎰 Рулетка</button><button class="game-tab" id="casesTab">🎁 Кейси</button></div>
+  <div class="stakes" id="stakes"></div>
+  <div class="wheel-card">
+    <div class="wheel-head"><b style="font-size:13px">Твій шанс 🍀</b><span class="pill" id="stakeLabel">25 ⭐ за гру</span></div>
+    <div class="reel" id="reel"><div class="empty">Завантажуємо подарунки…</div></div>
+    <div class="pointer"></div>
+    <button class="primary" id="spin" disabled>ДЕМО-ОБЕРТАННЯ</button>
+    <div class="demo-row"><span>Демо-режим · без оплати</span><button class="switch on" id="demoSwitch" aria-label="Демо режим"><i></i></button></div>
+    <div class="info" id="demoInfo">Демо показує випадковий подарунок для ознайомлення. Це не реальні шанси та не видача призу.</div>
+  </div>
+  <div class="prizes"><div class="wheel-head"><b style="font-size:13px">Можна виграти</b><span class="pill" id="prizeCount">—</span></div><div class="prize-strip" id="prizeStrip"><div class="empty">Пул завантажується…</div></div></div>
+  <div class="info">Поки доступний лише демо-перегляд. Реальні шанси, оплата Stars та автоматична видача з’являться після налаштування серверної системи й перевірки правил.</div>
+</section>
+<section class="page" id="catalog"><h1>💎 Каталог подарунків</h1><p class="sub">Подарунки, які Telegram зараз повертає як доступні для надсилання боту.</p><div class="grid" id="catalogGrid"><div class="empty">Завантажуємо каталог…</div></div></section>
+<section class="page" id="profile"><h1>👤 Профіль</h1><div class="panel" id="profilePanel"><b>Гість ZYROX</b><p class="sub">Відкрий Mini App через Telegram, щоб побачити свій профіль.</p></div><div class="panel"><b>Статистика</b><p class="sub">Історія обертань, оплат і виграшів буде доступна після підключення серверної системи.</p></div></section>
+<section class="page" id="games"><h1>🎮 Інші розділи</h1><div class="panel"><b>🎁 Кейси</b><p class="sub">Окремий режим буде додано після налаштування призового пулу.</p></div><div class="panel"><b>🏆 Лідери</b><p class="sub">Рейтинг гравців з’явиться після запуску обліку результатів.</p></div></section>
 </main>
-<nav><button class="active" data-page="home" onclick="showPage('home',this)">⌂<br>Головна</button><button data-page="roulette" onclick="showPage('roulette',this)">🎰<br>Рулетка</button><button data-page="gifts" onclick="showPage('gifts',this)">💎<br>Каталог</button><button data-page="profile" onclick="showPage('profile',this)">👤<br>Профіль</button></nav>
+<nav>
+<button class="active" data-page="roulette"><strong>🎰</strong>Гра</button>
+<button data-page="catalog"><strong>🎁</strong>Подарунки</button>
+<button data-page="profile"><strong>👤</strong>Профіль</button>
+<button data-page="games"><strong>☰</strong>Інше</button>
+</nav>
 <script>
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#090910');tg.setBackgroundColor('#090910')}catch(e){}}
+const API='https://zyrox-mini-app.onrender.com/api/gifts';
+const $=id=>document.getElementById(id);
+let gifts=[],selectedStake=25,demo=true,spinning=false;
 const user=tg?.initDataUnsafe?.user;
-const GIFTS_API_URL="https://zyrox-mini-app.onrender.com/api/gifts";
-const content=document.getElementById('content');
-let selectedPrice=25;
-function setNav(page,button){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(button)button.classList.add('active')}
-function showPage(page,button){
- setNav(page,button);
- if(page==='home')content.innerHTML='<h2>✨ Ласкаво просимо</h2><p class="muted">Обери розділ клубу, щоб продовжити.</p><button class="wide" onclick="showPage(\'roulette\')">ВІДКРИТИ РУЛЕТКУ</button>';
- else if(page==='roulette'){selectedPrice=25;renderRoulette()}
- else if(page==='cases')content.innerHTML='<h2>🎁 Кейси</h2><p class="muted">Розділ кейсів готується. Тут з’являться доступні кейси, їхній вміст і правила.</p><div class="notice">Платні відкриття не активовані.</div>';
- else if(page==='gifts'){content.innerHTML='<h2>💎 Каталог Telegram Gifts</h2><p class="muted">Завантажуємо доступні подарунки...</p>';loadGifts()}
- else if(page==='profile'){const name=user?.first_name||'Гість';const id=user?.id||'Відкрий Mini App через Telegram';content.innerHTML='<h2>👤 Профіль</h2><div class="gift"><div class="profile-name">'+escapeHtml(name)+'</div><p class="muted">Telegram ID: '+escapeHtml(String(id))+'</p><p class="muted">ZYROX CLUB</p></div><div class="notice">Історія оплат і виграшів з’явиться після підключення серверної системи.</div>'}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+[25,50,100,250].forEach(v=>{const b=document.createElement('button');b.className='stake'+(v===selectedStake?' active':'');b.textContent=v+' ⭐';b.onclick=()=>{selectedStake=v;document.querySelectorAll('.stake').forEach(x=>x.classList.toggle('active',x===b));$('stakeLabel').textContent=v+' ⭐ за гру'};$('stakes').append(b)});
+$('demoSwitch').onclick=()=>{demo=!demo;$('demoSwitch').classList.toggle('on',demo);$('spin').textContent=demo?'ДЕМО-ОБЕРТАННЯ':'РЕАЛЬНА ГРА НЕДОСТУПНА';$('spin').disabled=!demo||!gifts.length;$('demoInfo').textContent=demo?'Демо показує випадковий подарунок для ознайомлення. Це не реальні шанси та не видача призу.':'Реальна гра ще не підключена. Оплата вимкнена.'};
+function makeGift(g){const d=document.createElement('div');d.className='gift';if(g.image_url){const im=document.createElement('img');im.src=g.image_url;im.alt=g.name||'Gift';im.loading='lazy';im.onerror=()=>im.remove();d.append(im)}const b=document.createElement('b');b.textContent=g.name||'Telegram Gift';const sm=document.createElement('small');sm.textContent=(g.star_count??'—')+' ⭐';d.append(b,sm);return d}
+function renderGifts(){
+ $('prizeCount').textContent=gifts.length+' подарків';$('prizeStrip').innerHTML='';$('catalogGrid').innerHTML='';
+ gifts.forEach(g=>{const p=document.createElement('div');p.className='prize';if(g.image_url){const im=document.createElement('img');im.src=g.image_url;im.alt=g.name||'Gift';im.onerror=()=>im.remove();p.append(im)}const b=document.createElement('b');b.textContent=(g.star_count??'—')+' ⭐';const sm=document.createElement('small');sm.textContent=g.name||'Gift';p.append(b,sm);$('prizeStrip').append(p);$('catalogGrid').append(makeGift(g))});
+ const reel=$('reel');reel.innerHTML='';const show=gifts.slice(0,5);show.forEach((g,i)=>{const x=document.createElement('div');x.className='reel-item'+(i===2?' focus':'');if(g.image_url){const im=document.createElement('img');im.src=g.image_url;im.alt=g.name||'Gift';im.onerror=()=>im.remove();x.append(im)}const s=document.createElement('span');s.textContent=g.name||'Gift';x.append(s);reel.append(x)});
+ $('spin').disabled=!demo||!gifts.length;
 }
-function renderRoulette(){
- content.innerHTML='<h2>🎰 Рулетка ZYROX</h2><p class="muted">Обери вартість одного обертання:</p><div class="option-grid" id="prices"></div><div class="notice"><b>Пул подарунків нижче</b><br>Це подарунки, які Telegram зараз показує як доступні боту для надсилання. Це не підтвердження складського запасу і не перелік гарантованих призів.</div><div id="roulettePool"><p class="muted">Завантажуємо список подарунків...</p></div><div class="gift"><h3>💠 NFT-подарунки</h3><p class="muted">Преміум-категорія буде додана окремо після підключення підтримки NFT та перевірки доступності передачі.</p></div><div class="notice">Оплата, шанси та обертання поки вимкнені. Перед запуском платної випадкової гри потрібно затвердити точні й прозорі шанси та перевірити правила Telegram і законодавчі вимоги.</div><button class="wide" disabled>ОПЛАТА ТА ОБЕРТАННЯ ПОКИ НЕДОСТУПНІ</button>';
- const wrap=document.getElementById('prices');
- [25,50,100,250,500].forEach(value=>{const b=document.createElement('button');b.className='price'+(value===selectedPrice?' selected':'');b.textContent=value+' ⭐';b.onclick=()=>{selectedPrice=value;renderRoulette()};wrap.appendChild(b)});
- loadRoulettePool();
-}
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function giftCard(gift){
- const card=document.createElement('div');card.className='gift';
- if(gift.image_url){const img=document.createElement('img');img.src=gift.image_url;img.alt=gift.name||'Telegram Gift';img.loading='lazy';img.onerror=()=>img.remove();card.append(img)}
- const name=document.createElement('h3');name.textContent=gift.name||'Telegram Gift';
- const price=document.createElement('p');price.className='muted';price.textContent='Ціна надсилання боту: '+(gift.star_count??'—')+' ⭐';
- card.append(name,price);
- if(gift.remaining_count!==null&&gift.remaining_count!==undefined){const stock=document.createElement('p');stock.className='muted';stock.textContent='Ліміт Telegram: '+gift.remaining_count;card.append(stock)}
- return card;
-}
-async function loadRoulettePool(){
- const pool=document.getElementById('roulettePool');if(!pool)return;
- try{const response=await fetch(GIFTS_API_URL);if(!response.ok)throw new Error('API error');const data=await response.json();if(!Array.isArray(data.gifts)||!data.gifts.length){pool.innerHTML='<p class="muted">Telegram наразі не повернув подарунків.</p>';return}
- pool.innerHTML='<h3>🎁 Поточні Telegram Gifts ('+data.gifts.length+')</h3><div class="pool" id="poolGrid"></div>';const grid=document.getElementById('poolGrid');data.gifts.forEach(g=>grid.append(giftCard(g)))
- }catch(e){pool.innerHTML='<p class="muted">Не вдалося завантажити пул подарунків. Перевір сервер.</p>';console.error(e)}
-}
-async function loadGifts(){
- try{const response=await fetch(GIFTS_API_URL);if(!response.ok)throw new Error('API error');const data=await response.json();content.innerHTML='<h2>💎 Каталог Telegram Gifts</h2>';if(!Array.isArray(data.gifts)||!data.gifts.length){content.innerHTML+='<p class="muted">Подарунків поки немає.</p>';return}const grid=document.createElement('div');grid.className='pool';data.gifts.forEach(g=>grid.append(giftCard(g)));content.append(grid)}
- catch(error){content.innerHTML='<h2>💎 Каталог Telegram Gifts</h2><p class="muted">Не вдалося завантажити каталог. Перевір підключення сервера.</p>';console.error(error)}
-}
-showPage('home');
+async function load(){try{const r=await fetch(API);if(!r.ok)throw Error('API');const data=await r.json();gifts=Array.isArray(data.gifts)?data.gifts:[];if(!gifts.length){$('prizeStrip').innerHTML='<div class="empty">Подарунки наразі недоступні.</div>';$('reel').innerHTML='<div class="empty">Пул подарунків порожній.</div>';return}renderGifts()}catch(e){$('reel').innerHTML='<div class="empty">Не вдалося завантажити подарунки.</div>';$('prizeStrip').innerHTML='<div class="empty">Сервер тимчасово недоступний.</div>'}}
+$('spin').onclick=()=>{if(!demo||spinning||!gifts.length)return;spinning=true;$('spin').disabled=true;$('spin').textContent='КРУТИМО…';const reel=$('reel');let ticks=0;const timer=setInterval(()=>{const g=gifts[Math.floor(Math.random()*gifts.length)];reel.innerHTML='';const x=document.createElement('div');x.className='reel-item focus';if(g.image_url){const im=document.createElement('img');im.src=g.image_url;im.onerror=()=>im.remove();x.append(im)}const s=document.createElement('span');s.textContent=g.name||'Gift';x.append(s);reel.append(x);ticks++;if(ticks>=12){clearInterval(timer);spinning=false;$('spin').disabled=false;$('spin').textContent='ЩЕ ДЕМО-ОБЕРТАННЯ';$('demoInfo').textContent='Демо-результат: '+(g.name||'подарунок')+'. Це лише тестова анімація, без реального призу.'}},120)};
+$('profilePanel').innerHTML='<b>'+safe(user?.first_name||'Гість ZYROX')+'</b><p class="sub">Telegram ID: '+safe(user?.id||'не визначено')+'</p>';
+load();
 </script>
 </body>
 </html>
