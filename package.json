@@ -1,0 +1,13 @@
+
+{
+  "name": "zyrox-server",
+  "version": "1.0.0",
+  "description": "ZYROX CLUB Telegram Gifts API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
