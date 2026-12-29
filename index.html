@@ -331,10 +331,25 @@ async function loadGifts(){
    card.append(name,price);
 
    if(gift.image_url){
-    const img=document.createElement('img');
-    img.src=gift.image_url;
-    img.alt=name.textContent;
-    card.prepend(img);
+    const media=document.createElement('img');
+    media.src=gift.image_url;
+    media.alt=name.textContent;
+    media.loading="lazy";
+    media.decoding="async";
+    media.onerror=()=>{
+     const fallback=document.createElement("span");
+     fallback.className="muted";
+     fallback.textContent="Зображення тимчасово недоступне";
+     media.replaceWith(fallback);
+    };
+    card.prepend(media);
+   }
+
+   if(gift.remaining_count !== null && gift.remaining_count !== undefined){
+    const stock=document.createElement("p");
+    stock.className="muted";
+    stock.textContent="Залишилось: "+gift.remaining_count;
+    card.appendChild(stock);
    }
 
    content.appendChild(card);
