@@ -1,15 +1,19 @@
 {
   "name": "zyrox-server",
   "version": "1.0.0",
-  "description": "ZYROX CLUB Telegram Gifts API and isolated Stars test payments",
+  "description": "ZYROX Telegram Gifts checkout, Stars top-ups and game credits",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
     "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.15"
   }
 }
