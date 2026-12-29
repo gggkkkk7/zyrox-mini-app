@@ -8,12 +8,32 @@ const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL || "";
 let giftsCache = [];
 let giftsCacheAt = 0;
 
+async function telegramFetch(url, options = {}) {
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(url, {
+        ...options,
+        signal: AbortSignal.timeout(20_000)
+      });
+      return response;
+    } catch (error) {
+      lastError = error;
+      console.error(`Telegram request attempt ${attempt}/3 failed:`, error.message);
+      if (attempt < 3) {
+        await new Promise(resolve => setTimeout(resolve, attempt * 1200));
+      }
+    }
+  }
+  throw lastError || new Error("Telegram connection failed");
+}
+
 async function getAvailableGifts() {
   if (giftsCache.length && Date.now() - giftsCacheAt < 60_000) {
     return giftsCache;
   }
 
-  const response = await fetch(
+  const response = await telegramFetch(
     `https://api.telegram.org/bot${BOT_TOKEN}/getAvailableGifts`
   );
   const data = await response.json();
@@ -28,7 +48,7 @@ async function getAvailableGifts() {
 }
 
 async function getTelegramFile(fileId) {
-  const response = await fetch(
+  const response = await telegramFetch(
     `https://api.telegram.org/bot${BOT_TOKEN}/getFile?file_id=${encodeURIComponent(fileId)}`
   );
   const data = await response.json();
@@ -37,7 +57,7 @@ async function getTelegramFile(fileId) {
     throw new Error(data.description || "Could not get Telegram file");
   }
 
-  const fileResponse = await fetch(
+  const fileResponse = await telegramFetch(
     `https://api.telegram.org/file/bot${BOT_TOKEN}/${data.result.file_path}`
   );
 
@@ -98,7 +118,7 @@ const server = http.createServer(async (req, res) => {
       });
     } catch (error) {
       console.error("Gift list error:", error);
-      return sendJson(res, 502, { error: error.message });
+      return sendJson(res, 503, { error: "Telegram тимчасово недоступний. Спробуйте ще раз трохи пізніше." });
     }
   }
 
