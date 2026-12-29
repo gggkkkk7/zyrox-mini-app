@@ -6,9 +6,9 @@ const { Pool } = require("pg");
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const TEST_BOT_TOKEN = process.env.TEST_BOT_TOKEN;
 const PORT = process.env.PORT || 3000;
-const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL || "";
+const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL || "https://zyrox-mini-app.onrender.com";
 const DATABASE_URL = process.env.DATABASE_URL;
-const WEBHOOK_SECRET = process.env.TEST_WEBHOOK_SECRET;
+const WEBHOOK_SECRET = process.env.TEST_WEBHOOK_SECRET || (TEST_BOT_TOKEN ? crypto.createHmac("sha256", TEST_BOT_TOKEN).update("zyrox-test-webhook").digest("hex") : "");
 const TEST_API = TEST_BOT_TOKEN
   ? `https://api.telegram.org/bot${TEST_BOT_TOKEN}/test`
   : "";
@@ -94,7 +94,7 @@ async function configureTestWebhook() {
   }
   try {
     await testTelegram("setWebhook", {
-      url: `${PUBLIC_BASE_URL.replace(/\\/$/, "")}/api/telegram/test-webhook`,
+      url: `${PUBLIC_BASE_URL.replace(/\/$/, "")}/api/telegram/test-webhook`,
       secret_token: WEBHOOK_SECRET,
       allowed_updates: ["pre_checkout_query", "message"]
     });
