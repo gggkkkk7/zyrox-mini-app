@@ -104,6 +104,59 @@ async function configureTestWebhook() {
   }
 }
 
+
+async function ensureLivePaymentSchema() {
+  if (!db) throw new Error("DATABASE_URL is not configured");
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS zyrox_gift_orders (
+      payload TEXT PRIMARY KEY,
+      telegram_user_id BIGINT NOT NULL,
+      gift_id TEXT NOT NULL,
+      gift_name TEXT NOT NULL,
+      amount INTEGER NOT NULL CHECK (amount > 0),
+      currency TEXT NOT NULL CHECK (currency = 'XTR'),
+      status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','paid','delivered','delivery_failed')),
+      telegram_payment_charge_id TEXT UNIQUE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      paid_at TIMESTAMPTZ,
+      delivered_at TIMESTAMPTZ
+    );
+  `);
+}
+const LIVE_WEBHOOK_SECRET = BOT_TOKEN
+  ? crypto.createHmac("sha256", BOT_TOKEN).update("zyrox-live-stars-webhook").digest("hex")
+  : "";
+async function mainTelegram(method, body) {
+  if (!BOT_TOKEN) throw new Error("BOT_TOKEN is not configured");
+  const response = await telegramFetch(`https://api.telegram.org/bot${BOT_TOKEN}/${method}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  const data = await response.json();
+  if (!response.ok || !data.ok) throw new Error(data.description || `Telegram ${method} failed`);
+  return data.result;
+}
+async function configureLiveWebhook() {
+  if (!BOT_TOKEN || !PUBLIC_BASE_URL) return;
+  try {
+    const current = await mainTelegram("getWebhookInfo", {});
+    const target = `${PUBLIC_BASE_URL.replace(/\/$/, "")}/api/telegram/webhook`;
+    if (current.url && current.url !== target) {
+      console.log("Main bot already has a different webhook; leaving it unchanged.");
+      return;
+    }
+    await mainTelegram("setWebhook", {
+      url: target,
+      secret_token: LIVE_WEBHOOK_SECRET,
+      allowed_updates: ["pre_checkout_query", "message"]
+    });
+    console.log("ZYROX live Stars webhook configured");
+  } catch (error) {
+    console.error("Could not configure live Stars webhook:", error.message);
+  }
+}
+
 async function readJson(req) {
   let raw = "";
   for await (const chunk of req) {
@@ -206,6 +259,129 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 500, { error: "BOT_TOKEN is not configured" });
   }
 
+
+
+  if (url.pathname === "/api/payments/gift-invoice" && req.method === "POST") {
+    try {
+      if (!db || !BOT_TOKEN) return sendJson(res, 503, { error: "Payments are not configured" });
+      const auth = req.headers.authorization || "";
+      const initData = auth.startsWith("tma ") ? auth.slice(4) : "";
+      const user = verifyWebAppInitData(initData, BOT_TOKEN);
+      if (!user) return sendJson(res, 401, { error: "Invalid or expired Telegram session" });
+      const body = await readJson(req);
+      const giftId = String(body.gift_id || "");
+      if (!giftId || giftId.length > 128) return sendJson(res, 400, { error: "Invalid gift" });
+      const gifts = await getAvailableGifts();
+      const gift = gifts.find(item => String(item.id) === giftId);
+      if (!gift || !Number.isSafeInteger(gift.star_count) || gift.star_count < 1) {
+        return sendJson(res, 404, { error: "Gift is unavailable" });
+      }
+      await ensureLivePaymentSchema();
+      const payload = "zyrox-gift:" + crypto.randomBytes(24).toString("hex");
+      await db.query(
+        "INSERT INTO zyrox_gift_orders (payload,telegram_user_id,gift_id,gift_name,amount,currency) VALUES ($1,$2,$3,$4,$5,'XTR')",
+        [payload,user.id,gift.id,gift.sticker?.emoji || "Telegram Gift",gift.star_count]
+      );
+      const invoiceUrl = await mainTelegram("createInvoiceLink", {
+        title: "ZYROX Telegram Gift",
+        description: "Покупка конкретного Telegram-подарунка. Подарунок буде надіслано після підтвердження оплати.",
+        payload,
+        provider_token: "",
+        currency: "XTR",
+        prices: [{ label: "Telegram Gift", amount: gift.star_count }]
+      });
+      return sendJson(res, 200, { invoice_url: invoiceUrl, amount: gift.star_count, currency: "XTR" });
+    } catch (error) {
+      console.error("Gift invoice error:", error);
+      return sendJson(res, 500, { error: "Could not create gift invoice" });
+    }
+  }
+
+  if (url.pathname === "/api/telegram/webhook" && req.method === "POST") {
+    try {
+      if (!BOT_TOKEN || !db || req.headers["x-telegram-bot-api-secret-token"] !== LIVE_WEBHOOK_SECRET) {
+        return sendJson(res, 403, { error: "Forbidden" });
+      }
+      await ensureLivePaymentSchema();
+      const update = await readJson(req);
+      if (update.pre_checkout_query) {
+        const q = update.pre_checkout_query;
+        const found = await db.query(
+          "SELECT telegram_user_id,amount,currency,status FROM zyrox_gift_orders WHERE payload=$1",
+          [q.invoice_payload]
+        );
+        const order = found.rows[0];
+        const valid = !!order && String(order.telegram_user_id) === String(q.from.id) &&
+          order.amount === q.total_amount && order.currency === q.currency &&
+          order.status === "pending" && q.currency === "XTR";
+        await mainTelegram("answerPreCheckoutQuery", {
+          pre_checkout_query_id: q.id,
+          ok: valid,
+          ...(valid ? {} : { error_message: "Це замовлення недійсне або вже використане." })
+        });
+      }
+      if (update.message?.successful_payment) {
+        const p = update.message.successful_payment;
+        const userId = update.message.from?.id;
+        const client = await db.connect();
+        let order;
+        try {
+          await client.query("BEGIN");
+          const found = await client.query(
+            "SELECT * FROM zyrox_gift_orders WHERE payload=$1 FOR UPDATE",
+            [p.invoice_payload]
+          );
+          order = found.rows[0];
+          if (!order || String(order.telegram_user_id) !== String(userId) ||
+              order.amount !== p.total_amount || order.currency !== p.currency ||
+              !["pending","paid","delivery_failed"].includes(order.status) || p.currency !== "XTR") {
+            throw new Error("Payment does not match a valid gift order");
+          }
+          if (order.status === "pending") {
+            await client.query(
+              "UPDATE zyrox_gift_orders SET status='paid',telegram_payment_charge_id=$2,paid_at=NOW() WHERE payload=$1",
+              [p.invoice_payload,p.telegram_payment_charge_id]
+            );
+          }
+          await client.query("COMMIT");
+        } catch (error) {
+          await client.query("ROLLBACK");
+          throw error;
+        } finally {
+          client.release();
+        }
+        try {
+          const latestGifts = await getAvailableGifts();
+          if (!latestGifts.some(g => String(g.id) === String(order.gift_id))) {
+            throw new Error("Gift is no longer available from Telegram");
+          }
+          await mainTelegram("sendGift", {
+            user_id: Number(order.telegram_user_id),
+            gift_id: order.gift_id,
+            text: "Дякуємо за покупку в ZYROX CLUB!"
+          });
+          await db.query(
+            "UPDATE zyrox_gift_orders SET status='delivered',delivered_at=NOW() WHERE payload=$1 AND status <> 'delivered'",
+            [p.invoice_payload]
+          );
+        } catch (deliveryError) {
+          console.error("Gift delivery failed after payment:", deliveryError);
+          await db.query(
+            "UPDATE zyrox_gift_orders SET status='delivery_failed' WHERE payload=$1 AND status <> 'delivered'",
+            [p.invoice_payload]
+          );
+          await mainTelegram("sendMessage", {
+            chat_id: userId,
+            text: "Оплату отримано, але Telegram тимчасово не дозволив надіслати подарунок. Підтримка ZYROX допоможе завершити замовлення."
+          }).catch(e => console.error("Could not notify buyer:", e.message));
+        }
+      }
+      return sendJson(res, 200, { ok: true });
+    } catch (error) {
+      console.error("Live payment webhook error:", error);
+      return sendJson(res, 500, { error: "Webhook processing failed" });
+    }
+  }
 
   if (url.pathname === "/api/payments/test-invoice" && req.method === "POST") {
     try {
@@ -364,4 +540,5 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`ZYROX server running on port ${PORT}`);
   configureTestWebhook();
+  configureLiveWebhook();
 });
