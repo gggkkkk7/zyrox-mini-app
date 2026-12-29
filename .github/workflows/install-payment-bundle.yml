@@ -5,6 +5,7 @@ on:
       - integrate-stars-payment-bundle
     paths:
       - zyrox-payment-bundle.zip
+      - .github/workflows/install-payment-bundle.yml
 permissions:
   contents: write
 jobs:
@@ -17,7 +18,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - name: Unpack bundle and run tests
         run: |
           test -f zyrox-payment-bundle.zip
@@ -33,9 +33,10 @@ jobs:
           node - <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(m => m[1]);
-          if (!scripts.length) throw new Error('No inline app script found');
-          fs.writeFileSync('/tmp/zyrox-index.js', scripts.join('\\n'));
+          const start = html.lastIndexOf('<script>');
+          const end = html.indexOf('</script>', start);
+          if (start < 0 || end < 0) throw new Error('No inline app script found');
+          fs.writeFileSync('/tmp/zyrox-index.js', html.slice(start + 8, end));
           NODE
           node --check /tmp/zyrox-index.js
       - name: Commit installed files to integration branch
