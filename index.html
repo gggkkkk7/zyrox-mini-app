@@ -1,375 +1,123 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-
-<title>ZYROX | Gifts 🎁</title>
-
+<meta name="theme-color" content="#090910">
+<title>ZYROX CLUB</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:#090910;
- color:white;
- font-family:Arial,sans-serif;
- padding:20px 16px 110px;
-}
-
-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-
-.logo{
- font-size:30px;
- font-weight:900;
- letter-spacing:3px;
- background:linear-gradient(90deg,#fff,#a66cff);
- color:transparent;
- background-clip:text;
-}
-
-.balance{
- background:#191727;
- border:1px solid #49346c;
- padding:12px 16px;
- border-radius:18px;
- color:#e4caff;
-}
-
-.hero{
- margin-top:25px;
- padding:24px 18px;
- border-radius:25px;
- background:linear-gradient(135deg,#30165c,#111323 65%,#241044);
- border:1px solid #6941a5;
- box-shadow:0 0 35px #7736bd30;
-}
-
-.hero small{color:#c8a9ff;letter-spacing:2px}
-.hero h1{font-size:30px;margin:12px 0}
-.hero p{color:#b9b3c9;line-height:1.5}
-
-.section{margin-top:30px}
-.section h2{font-size:21px}
-
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:13px;
-}
-
-.card{
- min-height:145px;
- padding:17px;
- border-radius:20px;
- background:linear-gradient(145deg,#211b36,#121421);
- border:1px solid #42305d;
- cursor:pointer;
-}
-
-.card .emoji{font-size:37px}
-.card h3{margin:12px 0 5px;font-size:16px}
-.card p{color:#a9a2bb;font-size:12px}
-
-button{
- border:0;
- border-radius:15px;
- padding:14px;
- background:linear-gradient(100deg,#7544db,#a34cdb);
- color:white;
- font-weight:bold;
- font-size:15px;
- cursor:pointer;
-}
-
-.wide{width:100%;margin-top:17px}
-
-.panel{
- background:#151421;
- border:1px solid #332744;
- border-radius:20px;
- padding:18px;
-}
-
-nav{
- position:fixed;
- bottom:12px;
- left:12px;
- right:12px;
- display:flex;
- justify-content:space-around;
- background:#191725f5;
- border:1px solid #51406b;
- border-radius:22px;
- padding:15px 5px;
- backdrop-filter:blur(15px);
-}
-
-nav button{
- background:transparent;
- padding:5px;
- color:#aaa;
- font-size:12px;
-}
-
-nav button.active{color:#c49aff}
-
-.muted{
- color:#a9a3b8;
- font-size:13px;
- line-height:1.5;
-}
-
-.gift{
- background:#211b36;
- border:1px solid #49346c;
- border-radius:18px;
- padding:15px;
- margin-top:12px;
-}
-
-.gift img{
- width:75px;
- height:75px;
- object-fit:contain;
-}
-
-#userName{color:#c49aff}
+:root{color-scheme:dark}
+body{margin:0;background:#090910;color:#fff;font-family:Arial,sans-serif;padding:18px 15px 100px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:29px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#fff,#a66cff);color:transparent;background-clip:text}
+.tag{font-size:10px;letter-spacing:1.5px;color:#bda0ed;border:1px solid #49346c;border-radius:20px;padding:8px 10px}
+.hero{margin-top:22px;padding:23px 18px;border-radius:24px;background:linear-gradient(135deg,#30165c,#111323 65%,#241044);border:1px solid #6941a5;box-shadow:0 0 35px #7736bd30}
+.hero small{color:#c8a9ff;letter-spacing:2px}.hero h1{font-size:29px;margin:12px 0}.hero p,.muted{color:#b9b3c9;line-height:1.5;font-size:13px}
+.section{margin-top:27px}.section h2{font-size:20px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{min-height:145px;padding:16px;border-radius:19px;background:linear-gradient(145deg,#211b36,#121421);border:1px solid #42305d;cursor:pointer}
+.card:active{transform:scale(.98)}.emoji{font-size:35px}.card h3{margin:11px 0 5px;font-size:16px}.card p{color:#aaa2bd;font-size:12px;margin:0;line-height:1.4}
+.panel{margin-top:22px;background:#151421;border:1px solid #332744;border-radius:20px;padding:18px;min-height:170px}
+button{border:0;border-radius:14px;padding:14px;background:linear-gradient(100deg,#7544db,#a34cdb);color:white;font-weight:bold;font-size:14px;cursor:pointer}
+button:disabled{opacity:.42;cursor:not-allowed}.wide{width:100%;margin-top:14px}
+nav{position:fixed;bottom:11px;left:11px;right:11px;display:flex;justify-content:space-around;background:#191725f5;border:1px solid #51406b;border-radius:21px;padding:12px 4px;backdrop-filter:blur(15px);z-index:5}
+nav button{background:transparent;padding:5px 8px;color:#aaa;font-size:11px;line-height:1.5}
+nav button.active{color:#d2b4ff}
+.option-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.price{background:#211b36;border:1px solid #49346c;border-radius:15px;padding:15px;color:#fff;font-weight:bold}
+.price.selected{border:2px solid #b78aff;background:#392052;color:#f0dcff}
+.notice{background:#211b36;border:1px solid #61428a;border-radius:14px;padding:13px;margin-top:15px;color:#cfc1e4;font-size:12px;line-height:1.5}
+.gift{background:#211b36;border:1px solid #49346c;border-radius:17px;padding:14px;margin-top:11px}
+.gift img{width:72px;height:72px;object-fit:contain}
+.back{background:#292238;margin-bottom:15px}
+.profile-name{font-size:19px;color:#d0adff;font-weight:bold}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="logo">ZYROX</div>
- <div class="balance">⭐ <span id="stars">0</span> Stars</div>
-</header>
-
+<header><div class="logo">ZYROX</div><div class="tag">GIFT CLUB ✦</div></header>
+<main id="app">
 <section class="hero">
- <small>WELCOME TO ZYROX CLUB</small>
- <h1>Твій світ подарунків 🎁</h1>
- <p>Відкривай каталог, досліджуй справжні Telegram Gifts та збирай свою колекцію.</p>
- <button onclick="showPage('gifts')">ДО ПОДАРУНКІВ →</button>
+<small>WELCOME TO ZYROX CLUB</small>
+<h1>Твій світ подарунків 🎁</h1>
+<p>Обирай розділ, переглядай Telegram Gifts та відкривай для себе ZYROX.</p>
+<button onclick="showPage('roulette')">ОБРАТИ ГРУ →</button>
 </section>
-
 <section class="section">
- <h2>🔥 Популярні розділи</h2>
-
- <div class="grid">
-
-  <div class="card" onclick="showPage('roulette')">
-   <div class="emoji">🎡</div>
-   <h3>Рулетка</h3>
-   <p>Рулетка подарунків</p>
-  </div>
-
-  <div class="card" onclick="showPage('cases')">
-   <div class="emoji">🎁</div>
-   <h3>Кейси</h3>
-   <p>Колекція подарунків</p>
-  </div>
-
-  <div class="card" onclick="showPage('gifts')">
-   <div class="emoji">💎</div>
-   <h3>Каталог</h3>
-   <p>Реальні Telegram Gifts</p>
-  </div>
-
-  <div class="card" onclick="showPage('profile')">
-   <div class="emoji">👑</div>
-   <h3>Профіль</h3>
-   <p>Твій профіль</p>
-  </div>
-
- </div>
-</section>
-
-<section class="section panel" id="content">
- <h2>🎁 Telegram Gifts</h2>
- <p class="muted">Завантаження каталогу...</p>
-</section>
-
+<h2>🔥 Розділи клубу</h2>
+<div class="grid">
+<div class="card" onclick="showPage('roulette')"><div class="emoji">🎰</div><h3>Рулетка</h3><p>Обери формат обертання</p></div>
+<div class="card" onclick="showPage('cases')"><div class="emoji">🎁</div><h3>Кейси</h3><p>Розділ кейсів</p></div>
+<div class="card" onclick="showPage('gifts')"><div class="emoji">💎</div><h3>Каталог</h3><p>Доступні Telegram Gifts</p></div>
+<div class="card" onclick="showPage('profile')"><div class="emoji">👤</div><h3>Профіль</h3><p>Інформація акаунта</p></div>
+</div></section>
+<section class="panel" id="content"><h2>✨ Ласкаво просимо</h2><p class="muted">Обери розділ вище, щоб почати.</p></section>
+</main>
 <nav>
- <button class="active" onclick="showPage('home',this)">⌂<br>Головна</button>
- <button onclick="showPage('cases',this)">🎁<br>Кейси</button>
- <button onclick="showPage('gifts',this)">💎<br>Подарунки</button>
- <button onclick="showPage('profile',this)">👤<br>Профіль</button>
+<button class="active" data-page="home" onclick="showPage('home',this)">⌂<br>Головна</button>
+<button data-page="roulette" onclick="showPage('roulette',this)">🎰<br>Рулетка</button>
+<button data-page="gifts" onclick="showPage('gifts',this)">💎<br>Каталог</button>
+<button data-page="profile" onclick="showPage('profile',this)">👤<br>Профіль</button>
 </nav>
-
 <script>
-/* TELEGRAM MINI APP */
-
-const tg = window.Telegram?.WebApp;
-
-if(tg){
- tg.ready();
- tg.expand();
-
- try{
-  tg.setHeaderColor('#090910');
-  tg.setBackgroundColor('#090910');
- }catch(e){}
-}
-
-/* USER */
-
-const user = tg?.initDataUnsafe?.user;
-
-if(user){
- console.log("ZYROX user:",user.id);
- console.log("Name:",user.first_name);
-}
-
-/*
-  API CATALOG
-
-  Тут буде адреса твого серверного API.
-  Не вставляй токен Telegram Bot API сюди.
-*/
-
-const GIFTS_API_URL = "https://zyrox-mini-app.onrender.com/api/gifts";
-
-/* PAGES */
-
-const pages={
- home:{
-  title:"🏠 ZYROX CLUB",
-  text:"Ласкаво просимо до нашої платформи!"
- },
- cases:{
-  title:"🎁 Кейси",
-  text:"Розділ кейсів ZYROX."
- },
- roulette:{
-  title:"🎡 Рулетка",
-  text:"Розділ рулетки ZYROX."
- },
- gifts:{
-  title:"💎 Каталог подарунків",
-  text:"Завантажуємо реальні подарунки Telegram..."
- },
- profile:{
-  title:"👤 Профіль",
-  text:"Твій профіль ZYROX."
- }
-};
-
-function showPage(page,button){
- const p=pages[page];
- if(!p)return;
-
- const content=document.getElementById('content');
-
- content.innerHTML=
- `<h2>${p.title}</h2><p class="muted">${p.text}</p>`;
-
- if(page==="profile"){
-  content.innerHTML+=`
-   <div class="gift">
-    <h3 id="userName">${user?.first_name || "Гість"}</h3>
-    <p class="muted">Telegram ID: ${user?.id || "Не підключено"}</p>
-    <p class="muted">ZYROX CLUB</p>
-   </div>`;
- }
-
- if(page==="gifts") loadGifts();
-
- document.querySelectorAll('nav button')
- .forEach(b=>b.classList.remove('active'));
-
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#090910');tg.setBackgroundColor('#090910')}catch(e){}}
+const user=tg?.initDataUnsafe?.user;
+const GIFTS_API_URL="https://zyrox-mini-app.onrender.com/api/gifts";
+const content=document.getElementById('content');
+let selectedPrice=25;
+function setNav(page,button){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  if(button)button.classList.add('active');
 }
-
-/* REAL TELEGRAM GIFTS */
-
-async function loadGifts(){
-
- const content=document.getElementById('content');
-
- if(!GIFTS_API_URL){
-  content.innerHTML=`
-   <h2>💎 Telegram Gifts</h2>
-   <p class="muted">
-    Каталог очікує підключення серверного API.
-    Тут відображатимуться тільки справжні подарунки Telegram.
-   </p>`;
-  return;
- }
-
- try{
-  const response=await fetch(GIFTS_API_URL);
-
-  if(!response.ok)throw new Error("API error");
-
-  const data=await response.json();
-
-  content.innerHTML="<h2>💎 Telegram Gifts</h2>";
-
-  if(!Array.isArray(data.gifts)||!data.gifts.length){
-   content.innerHTML+="<p class='muted'>Подарунків поки немає.</p>";
-   return;
-  }
-
-  data.gifts.forEach(gift=>{
-   const card=document.createElement('div');
-   card.className="gift";
-
-   const name=document.createElement('h3');
-   name.textContent=gift.name || "Telegram Gift";
-
-   const price=document.createElement('p');
-   price.className="muted";
-   price.textContent="⭐ "+(gift.star_count ?? "—")+" Stars";
-
-   card.append(name,price);
-
-   if(gift.image_url){
-    const media=document.createElement('img');
-    media.src=gift.image_url;
-    media.alt=name.textContent;
-    media.loading="lazy";
-    media.decoding="async";
-    media.onerror=()=>{
-     const fallback=document.createElement("span");
-     fallback.className="muted";
-     fallback.textContent="Зображення тимчасово недоступне";
-     media.replaceWith(fallback);
-    };
-    card.prepend(media);
-   }
-
-   if(gift.remaining_count !== null && gift.remaining_count !== undefined){
-    const stock=document.createElement("p");
-    stock.className="muted";
-    stock.textContent="Залишилось: "+gift.remaining_count;
-    card.appendChild(stock);
-   }
-
-   content.appendChild(card);
-  });
-
- }catch(error){
-  content.innerHTML=`
-   <h2>💎 Telegram Gifts</h2>
-   <p class="muted">
-    Не вдалося завантажити каталог.
-    Перевір підключення сервера.
-   </p>`;
-  console.error(error);
+function showPage(page,button){
+ setNav(page,button);
+ if(page==='home'){
+  content.innerHTML='<h2>✨ Ласкаво просимо</h2><p class="muted">Обери розділ клубу, щоб продовжити.</p><button class="wide" onclick="showPage(\'roulette\')">ВІДКРИТИ РУЛЕТКУ</button>';
+ }else if(page==='roulette'){
+  selectedPrice=25;
+  renderRoulette();
+ }else if(page==='cases'){
+  content.innerHTML='<h2>🎁 Кейси</h2><p class="muted">Розділ кейсів готується. Тут з’являться доступні кейси, їхній вміст і правила.</p><div class="notice">Платні відкриття не активовані.</div>';
+ }else if(page==='gifts'){
+  content.innerHTML='<h2>💎 Каталог Telegram Gifts</h2><p class="muted">Завантажуємо доступні подарунки...</p>';
+  loadGifts();
+ }else if(page==='profile'){
+  const name=user?.first_name||'Гість';
+  const id=user?.id||'Відкрий Mini App через Telegram';
+  content.innerHTML='<h2>👤 Профіль</h2><div class="gift"><div class="profile-name">'+escapeHtml(name)+'</div><p class="muted">Telegram ID: '+escapeHtml(String(id))+'</p><p class="muted">ZYROX CLUB</p></div><div class="notice">Історія оплат і виграшів з’явиться після підключення серверної системи.</div>';
  }
 }
-
-/* START */
-
+function renderRoulette(){
+ content.innerHTML='<h2>🎰 Рулетка ZYROX</h2><p class="muted">Скільки хочеш витратити на одне обертання?</p><div class="option-grid" id="prices"></div><div class="notice"><b>Перед запуском:</b> точні шанси кожного результату, включно з шансом не отримати приз, будуть показані тут до оплати. Зараз вони ще не налаштовані.</div><button class="wide" disabled>ОПЛАТА ТА ОБЕРТАННЯ ПОКИ НЕДОСТУПНІ</button><p class="muted">Жодні Stars зараз не списуються. Це поки що макет вибору.</p>';
+ const wrap=document.getElementById('prices');
+ [25,50,100,250,500].forEach(value=>{
+  const b=document.createElement('button');b.className='price'+(value===selectedPrice?' selected':'');b.textContent=value+' ⭐';
+  b.onclick=()=>{selectedPrice=value;renderRoulette()};
+  wrap.appendChild(b);
+ });
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadGifts(){
+ try{
+  const response=await fetch(GIFTS_API_URL);
+  if(!response.ok)throw new Error('API error');
+  const data=await response.json();
+  content.innerHTML='<h2>💎 Каталог Telegram Gifts</h2>';
+  if(!Array.isArray(data.gifts)||!data.gifts.length){content.innerHTML+='<p class="muted">Подарунків поки немає.</p>';return;}
+  data.gifts.forEach(gift=>{
+   const card=document.createElement('div');card.className='gift';
+   const name=document.createElement('h3');name.textContent=gift.name||'Telegram Gift';
+   const price=document.createElement('p');price.className='muted';price.textContent='⭐ '+(gift.star_count??'—')+' Stars';
+   card.append(name,price);
+   if(gift.image_url){const img=document.createElement('img');img.src=gift.image_url;img.alt=name.textContent;img.loading='lazy';img.onerror=()=>img.remove();card.prepend(img);}
+   if(gift.remaining_count!==null&&gift.remaining_count!==undefined){const stock=document.createElement('p');stock.className='muted';stock.textContent='Залишилось: '+gift.remaining_count;card.append(stock);}
+   content.append(card);
+  });
+ }catch(error){content.innerHTML='<h2>💎 Каталог Telegram Gifts</h2><p class="muted">Не вдалося завантажити каталог. Перевір підключення сервера.</p>';console.error(error);}
+}
 showPage('home');
 </script>
-
 </body>
 </html>
