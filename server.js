@@ -281,7 +281,7 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 500, { error: "Webhook processing failed" });
     }
   }
-\n  if (url.pathname === "/api/gifts") {
+  if (url.pathname === "/api/gifts") {
     try {
       const gifts = await getAvailableGifts();
       const forwardedProto = req.headers["x-forwarded-proto"] || "https";
