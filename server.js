@@ -86,6 +86,24 @@ async function testTelegram(method, body) {
   return data.result;
 }
 
+
+async function configureTestWebhook() {
+  if (!TEST_BOT_TOKEN || !WEBHOOK_SECRET || !PUBLIC_BASE_URL) {
+    console.log("Test payment webhook not configured; missing TEST_BOT_TOKEN, TEST_WEBHOOK_SECRET or PUBLIC_BASE_URL");
+    return;
+  }
+  try {
+    await testTelegram("setWebhook", {
+      url: `${PUBLIC_BASE_URL.replace(/\\/$/, "")}/api/telegram/test-webhook`,
+      secret_token: WEBHOOK_SECRET,
+      allowed_updates: ["pre_checkout_query", "message"]
+    });
+    console.log("ZYROX test payment webhook configured");
+  } catch (error) {
+    console.error("Could not configure test payment webhook:", error.message);
+  }
+}
+
 async function readJson(req) {
   let raw = "";
   for await (const chunk of req) {
@@ -345,4 +363,5 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`ZYROX server running on port ${PORT}`);
+  configureTestWebhook();
 });
